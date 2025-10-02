@@ -1,0 +1,232 @@
+{
+  "Amazonas": {
+    "Alto Orinoco": ["La Esmeralda"],
+    "Atabapo": ["San Fernando de Atabapo"],
+    "Autana": ["Isla Raton"],
+    "Manapiare": ["San Juan de Manapiare"],
+    "Maroa": ["Maroa"],
+    "Río Negro": ["San Carlos de Río Negro"]
+  },
+  "Anzoátegui": {
+    "Anaco": ["Anaco"],
+    "Aragua": ["Aragua de Barcelona"],
+    "Fernando de Peñalver": ["Puerto Píritu"],
+    "Guanta": ["Guanta"],
+    "Juan Antonio Sotillo": ["Puerto La Cruz"],
+    "Libertad": ["San Mateo"],
+    "Monagas": ["Mapire"],
+    "San José de Guanipa": ["El Tigrito"],
+    "Simón Bolívar": ["Barcelona"],
+    "Simón Rodríguez": ["El Tigre"],
+    "Santa Ana": ["Santa Ana"],
+    "Freites": ["Cantaura"]
+  },
+  "Apure": {
+    "Achaguas": ["Achaguas"],
+    "Biruaca": ["Biruaca"],
+    "Muñoz": ["Bruzual"],
+    "Páez": ["Guasdualito", "El Amparo"],
+    "Pedro Camejo": ["San Juan de Payara"],
+    "Rómulo Gallegos": ["Elorza"],
+    "San Fernando": ["San Fernando"]
+  },
+  "Aragua": {
+    "Bolívar": ["San Mateo"],
+    "Camatagua": ["Camatagua", "Carmen de Cura"],
+    "Francisco Linares Alcántara": ["Santa Rita"],
+    "Girardot": ["Las Delicias", "Madre María de San José", "José Casanova Godoy", "Pedro José Ovalles", "Joaquín Crespo", "Choroní"],
+    "José Ángel Lamas": ["Santa Cruz"],
+    "José Félix Ribas": ["La Victoria", "Juan Vicente Bolívar y Ponte", "Castor Nieves Ríos", "Las Guacamayas"],
+    "José Rafael Revenga": ["El Consejo"],
+    "Libertador": ["Palo Negro", "San Martín"],
+    "Mario Briceño Iragorry": ["El Limón", "Caña de Azúcar"],
+    "San Casimiro": ["San Casimiro", "Güiripa", "Ollas de Caramacate", "Valle Morín"],
+    "San Sebastián": ["San Sebastián"],
+    "Santiago Mariño": ["Turmero", "Arévalo Aponte", "Chuao", "Alfredo Pacheco Miranda"],
+    "Sucre": ["Cagua", "Bella Vista", "Centro"],
+    "Tovar": ["Colonia Tovar"]
+  },
+  "Barinas": {
+    "Alberto Arvelo Torrealba": ["Sabaneta"],
+    "Barinas": ["Alto Barinas", "El Carmen", "San Silvestre", "Santa Inés", "Santa Lucía", "Ticoporo"],
+    "Cruz Paredes": ["Barrancas", "El Socorro"],
+    "Ezequiel Zamora": ["Santa Bárbara", "Pedro Briceño Méndez"],
+    "Obispos": ["Obispos", "El Real"],
+    "Pedraza": ["Ciudad Bolivia", "Bruzual"],
+    "Rojas": ["Libertad", "Dolores"],
+    "Sosa": ["Ciudad de Nutrias"]
+  },
+  "Bolívar": {
+    "Caroní": ["Unare", "Universidad", "Vista al Sol", "Pozo Verde", "Simón Bolívar"],
+    "Heres": ["Agua Salada", "Catedral", "La Sabanita", "Zea"],
+    "Piar": ["El Pao", "Ciudad Piar"],
+    "Angostura": ["Ciudad Bolívar", "San Francisco"],
+    "Cedeño": ["Caicara del Orinoco"],
+    "Gran Sabana": ["Santa Elena de Uairén"],
+    "Padre Pedro Chien": ["El Palmar"],
+    "Roscio": ["Guarataro"]
+  },
+  "Carabobo": {
+    "Bejuma": ["Bejuma", "Canoabo", "Simón Bolívar"],
+    "Carlos Arvelo": ["Güigüe", "Belén"],
+    "Diego Ibarra": ["Mariara"],
+    "Guacara": ["Guacara", "Yagua"],
+    "Los Guayos": ["Los Guayos"],
+    "Naguanagua": ["Naguanagua"],
+    "Puerto Cabello": ["Juan José Flores", "Patanemo", "Unión"],
+    "San Diego": ["San Diego"],
+    "San Joaquín": ["San Joaquín"],
+    "Valencia": ["Candelaria", "Miguel Peña", "San Blas", "Santa Rosa", "Rafael Urdaneta"]
+  },
+  "Cojedes": {
+    "Anzoátegui": ["Cojedes"],
+    "Tinaquillo": ["Tinaquillo"],
+    "Girardot": ["El Baúl"],
+    "Lima Blanco": ["Macapo"],
+    "Ricaurte": ["Libertad"],
+    "Rómulo Gallegos": ["Las Vegas"],
+    "San Carlos": ["San Carlos", "Manrique"],
+    "Tinaco": ["Tinaco"]
+  },
+  "Delta Amacuro": {
+    "Antonio Díaz": ["Curiapo"],
+    "Casacoima": ["Sierra Imataca"],
+    "Pedernales": ["Pedernales"],
+    "Tucupita": ["Tucupita"]
+  },
+  "Distrito Capital": {
+    "Libertador": [
+      "23 de Enero", "Altagracia", "Antímano", "Candelaria", "Caricuao", "Catedral",
+      "Coche", "El Junquito", "El Paraíso", "El Recreo", "La Pastora", "La Vega",
+      "Macarao", "San Agustín", "San Bernardino", "San José", "San Juan", "San Pedro",
+      "Santa Rosalía", "Santa Teresa", "Sucre", "El Valle"
+    ]
+  },
+  "Falcón": {
+    "Acosta": ["San Juan de los Cayos"],
+    "Carirubana": ["Punto Fijo"],
+    "Colina": ["La Vela de Coro"],
+    "Dabajuro": ["Dabajuro"],
+    "Democracia": ["Pedregal"],
+    "Falcón": ["Pueblo Nuevo"],
+    "Miranda": ["Coro"],
+    "Monseñor Iturriza": ["Chichiriviche"],
+    "Píritu": ["Píritu"],
+    "San Francisco": ["Mene de Mauroa"],
+    "Silva": ["Tucacas"]
+  },
+  "Guárico": {
+    "Camaguán": ["Camaguán"],
+    "Chaguaramas": ["Chaguaramas"],
+    "El Socorro": ["El Socorro"],
+    "Infante": ["Valle de la Pascua"],
+    "Las Mercedes del Llano": ["Las Mercedes"],
+    "Ortíz": ["Ortíz"],
+    "Ribas": ["Tucupido"],
+    "Roscio": ["San Juan de los Morros"],
+    "San Gerónimo de Guayabal": ["Guayabal"],
+    "Zaraza": ["Zaraza"]
+  },
+  "Lara": {
+    "Iribarren": ["Concepción", "El Cují", "Tamaca", "Juárez", "Juan de Villegas", "Santa Rosa", "Unión"],
+    "Palavecino": ["Agua Viva", "Cabudare", "José Gregorio Bastidas"],
+    "Jiménez": ["Castellanos", "Cuara", "Quíbor", "Tintorero"],
+    "Morán": ["Anzoátegui", "Morán", "Humocaro Bajo", "Humocaro Alto"],
+    "Crespo": ["Freitez", "José María Blanco"],
+    "Torres": ["Torres", "El Blanco", "Trinidad Samuel"]
+  },
+  "Mérida": {
+    "Libertador": ["Antonio Spinetti Dini", "El Llano", "Gonzalo Picón Febres", "Jacinto Plaza", "Juan Rodríguez Suárez", "Milla", "Sagrario"],
+    "Campo Elías": ["Fernández Peña", "Matriz", "Acequias", "La Mesa", "Jají"],
+    "Santos Marquina": ["Tabay"],
+    "Sucre": ["Chiguará", "Lagunillas"],
+    "Tovar": ["El Amparo", "San Francisco", "Tovar"]
+  },
+  "Miranda": {
+    "Baruta": ["El Cafetal", "Las Minas", "La Trinidad"],
+    "Chacao": ["Chacao"],
+    "Sucre": ["Petare", "La Dolorita", "Mariches", "Caucagüita", "Leoncio Martínez"],
+    "Guaicaipuro": ["Los Teques", "San Pedro", "El Jarillo", "Tacatá"],
+    "Carrizal": ["Carrizal"],
+    "El Hatillo": ["El Hatillo"]
+  },
+  "Monagas": {
+    "Maturín": ["Alto de los Godos", "Boquerón", "San Simón", "Santa Cruz", "La Pica"],
+    "Ezequiel Zamora": ["Punta de Mata", "El Tejero"],
+    "Piar": ["Aragua de Maturín"],
+    "Santa Bárbara": ["Santa Bárbara"]
+  },
+  "Nueva Esparta": {
+    "Antolín del Campo": ["Paraguachí"],
+    "Arismendi": ["La Asunción"],
+    "Díaz": ["San Juan Bautista"],
+    "García": ["El Valle del Espíritu Santo"],
+    "Maneiro": ["Pampatar"],
+    "Mariño": ["Porlamar"],
+    "Tubores": ["Punta de Piedras"],
+    "Villalba": ["Villa Rosa"]
+  },
+  "Portuguesa": {
+    "Agua Blanca": ["Agua Blanca"],
+    "Araure": ["Araure"],
+    "Esteller": ["Píritu"],
+    "Guanare": ["Guanare", "San José de la Montaña"],
+    "Guanarito": ["Guanarito"],
+    "Ospino": ["Ospino"],
+    "Páez": ["Acarigua"],
+    "Papelón": ["Papelón"],
+    "San Genaro de Boconoíto": ["Boconoíto"],
+    "San Rafael de Onoto": ["San Rafael de Onoto"],
+    "Santa Rosalía": ["Santa Rosalía"],
+    "Sucre": ["Biscucuy", "La Aparición", "San Rafael"]
+  },
+  "Sucre": {
+    "Andrés Eloy Blanco": ["Cumanacoa"],
+    "Andrés Mata": ["San José de Aerocuar"],
+    "Arismendi": ["Río Caribe"],
+    "Benítez": ["El Pilar", "Tunapuicito"],
+    "Bermúdez": ["Carúpano"],
+    "Cajigal": ["Yaguaraparo"],
+    "Cruz Salmerón Acosta": ["Araya"],
+    "Libertador": ["Tunapuy"],
+    "Mariño": ["Irapa"],
+    "Montes": ["Carache"],
+    "Ribero": ["Cariaco"],
+    "Sucre": ["Cumaná"]
+  },
+  "Táchira": {
+    "Ayacucho": ["Colón"],
+    "Cárdenas": ["Táriba"],
+    "Fernández Feo": ["San Rafael del Piñal"],
+    "Libertador": ["Abejales"],
+    "San Cristóbal": ["San Cristóbal"],
+    "Torbes": ["San Josecito"],
+    "Uribante": ["Pregonero"]
+  },
+  "Trujillo": {
+    "Boconó": ["Boconó", "Mosquey", "San José", "San Miguel", "El Carmen", "Rafael Rangel", "Tostós"],
+    "Trujillo": ["Trujillo", "Monay", "Valera"],
+    "Escuque": ["Escuque"],
+    "Motatán": ["Motatán"],
+    "Valera": ["Valera", "Juárez", "La Beatriz"]
+  },
+  "La Guaira": {
+    "Vargas": [
+      "Maiquetía", "Carlos Soublette", "La Guaira", "Macuto",
+      "Caraballeda", "Catia La Mar", "El Junko", "Urimare"
+    ]
+  },
+  "Yaracuy": {
+    "San Felipe": ["San Felipe"],
+    "Independencia": ["Yaritagua"],
+    "Bruzual": ["Chivacoa"],
+    "Veroes": ["Farriar"],
+    "Nirgua": ["Nirgua"],
+    "Cocorote": ["Cocorote"]
+  },
+  "Zulia": {
+    "Maracaibo": ["Cristo de Aranza", "Juana de Ávila", "Idelfonso Vásquez", "Santa Lucía", "Chiquinquirá", "Francisco Eugenio Bustamante", "Venancio Pulgar", "Luis Hurtado Higuera"],
+    "San Francisco": ["Domitila Flores", "Marcial Hernández", "José Domingo Rus", "San Francisco Centro"],
+    "Mara": ["San Rafael", "La Sierrita", "Las Parcelas"]
+  }
+}

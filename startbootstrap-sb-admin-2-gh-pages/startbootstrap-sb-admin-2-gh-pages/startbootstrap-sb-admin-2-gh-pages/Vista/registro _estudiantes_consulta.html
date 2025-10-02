@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Formulario de Registro del Estudiante</title>
+    <link rel="stylesheet" href="../Public/estilos.css">
+    <style>
+        .hidden {
+            display: none;
+        }
+        .form-container {
+            width: 90%;
+            max-width: 700px;
+            margin: auto;
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .error {
+            border-color: #e00;
+        }
+        #respuesta {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+
+<br>
+<br>
+<p>
+<div class="form-container">
+    <h2>Datos del Estudiante</h2>
+
+    <form id="form-estudiante" action="/Controlador/registro_estudiantes.php" method="POST">
+        <label>Nombres del Estudiante:</label>
+        <input type="text" name="estudiante_nombres" required>
+
+        <label>Apellidos del Estudiante:</label>
+        <input type="text" name="estudiante_apellidos" required>
+
+        <label>Sexo:</label>
+        <select name="estudiante_sexo" required>
+            <option value="">Seleccione...</option>
+            <option value="Masculino">Masculino</option>
+            <option value="Femenino">Fption>
+        </select>
+
+        <label>Fecha de Nacimiento:</label>
+        <input type="date" name="fecha_nacimiento" required>
+
+        <label>Tipo de Cédula:</label>
+        <select name="tipo_identidad" id="tipo_identidad" onchange="mostrarCampo(this.value)" required>
+            <option value="">Seleccione...</option>
+            <option value="Escolar">Escolar</option>
+            <option value="Identidad">Identidad</option>
+        </select>
+
+        <div id="campo_escolar" class="hidden">
+            <label>Cédula Escolar:</label>
+            <input type="text" name="estudiante_cedula_escolar" id="cedula_escolar">
+        </div>
+
+        <div id="campo_identidad" class="hidden">
+            <label>Cédula de Identidad:</label>
+            <input type="text" name="estudiante_cedula_identidad" id="cedula_identidad">
+        </div>
+
+        <label>¿Sufre de alguna enfermedad?</label>
+        <select name="sufre_de_enfermedad" onchange="mostrarEnfermedad(this.value)" required>
+            <option value="">Seleccione...</option>
+            <option value="Si">Sí</option>
+            <option value="No">No</option>
+        </select>
+
+        <div id="campo_enfermedad" class="hidden">
+            <label>Nombre de la enfermedad:</label>
+            <input type="text" name="enfermedad" id="enfermedad">
+        </div>
+
+        <input type="hidden" name="id_representante" id="id_representante" required> 
+        <input type="hidden" name="relacion_id" id="relacion_id" required>
+        
+        <input type="submit" value="Registrarse">
+    </form>
+
+    <div id="respuesta"></div>
+</div>
+
+<script>
+    function getUrlParameter(name) {
+        name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+        var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+        var results = regex.exec(location.search);
+        return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+    };
+
+    window.onload = function() {
+        const responsableId = getUrlParameter('id_responsable');
+        const relacionId = getUrlParameter('relacion_id'); // <--- Leemos el relacion_id de la URL
+
+        if (responsableId) {
+            document.getElementById('id_representante').value = responsableId;
+            // alert('ID del Responsable cargado automáticamente: ' + responsableId);
+        } else {
+            // alert('No se ha proporcionado un ID de responsable. Por favor, registre un responsable primero.');
+        }
+
+        if (relacionId) { // <--- Asignamos el relacion_id al campo oculto
+            document.getElementById('relacion_id').value = relacionId;
+            // alert('Tipo de Parentesco del Responsable cargado automáticamente: ' + relacionId);
+        } else {
+            // Esto podría indicar un problema si el responsable no tenía un tipo de parentesco al ser registrado.
+            // Considera cómo manejar esta situación (ej. un valor por defecto o un mensaje de error).
+            // alert('No se ha proporcionado un tipo de parentesco para el responsable.');
+        }
+    };
+
+    function mostrarCampo(tipo) {
+        document.getElementById('campo_escolar').classList.add('hidden');
+        document.getElementById('campo_identidad').classList.add('hidden');
+        document.getElementById('cedula_escolar').value = "";
+        document.getElementById('cedula_identidad').value = "";
+
+        if (tipo === 'Escolar') {
+            document.getElementById('campo_escolar').classList.remove('hidden');
+        } else if (tipo === 'Identidad') {
+            document.getElementById('campo_identidad').classList.remove('hidden');
+        }
+    }
+
+    function mostrarEnfermedad(valor) {
+        const campo = document.getElementById('campo_enfermedad');
+        const input = document.getElementById('enfermedad');
+        if (valor === 'Si') {
+            campo.classList.remove('hidden');
+            input.setAttribute('required', 'required');
+        } else {
+            campo.classList.add('hidden');
+            input.removeAttribute('required');
+            input.value = "";
+        }
+    }
+
+    document.getElementById("form-estudiante").addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const form = e.target;
+        const formData = new FormData(form);
+        const respuesta = document.getElementById("respuesta");
+        const tipo = document.getElementById("tipo_identidad").value.trim();
+        const sufre = form.querySelector('[name="sufre_de_enfermedad"]').value.trim();
+
+        let cedula = "";
+        if (tipo === "Escolar") cedula = document.getElementById("cedula_escolar").value.trim();
+        if (tipo === "Identidad") cedula = document.getElementById("cedula_identidad").value.trim();
+
+        respuesta.textContent = "";
+        respuesta.style.color = "red";
+        form.querySelectorAll(".error").forEach(el => el.classList.remove("error"));
+
+        // Comentamos la validación del ID del representante
+        // const id_representante = document.getElementById("id_representante").value.trim(); 
+        // const relacion_id = document.getElementById("relacion_id").value.trim();
+
+        // if (!id_representante) { 
+        //     respuesta.textContent = " El ID del Responsable no ha sido cargado. Por favor, asegúrese de registrar un responsable primero.";
+        //     return;
+        // }
+        // if (!relacion_id) {
+        //      respuesta.textContent = "El tipo de parentesco del responsable no ha sido cargado. Refresque la página o registre el responsable nuevamente.";
+        //      return;
+        // }
+
+        const camposObligatorios = [
+            "estudiante_nombres", "estudiante_apellidos", "estudiante_sexo",
+            "fecha_nacimiento", "tipo_identidad", "sufre_de_enfermedad"
+        ];
+
+        let faltan = false;
+        for (const name of camposObligatorios) {
+            const field = form.querySelector(`[name="${name}"]`);
+            if (!field || !field.value.trim()) {
+                field.classList.add("error");
+                faltan = true;
+            }
+        }
+
+        if (sufre === "Si") {
+            const enf = form.querySelector('[name="enfermedad"]');
+            if (!enf.value.trim()) {
+                enf.classList.add("error");
+                respuesta.textContent = "Indica el nombre de la enfermedad.";
+                return;
+            }
+        }
+
+        if (!cedula && (tipo === "Escolar" || tipo === "Identidad")) {
+            respuesta.textContent = "Debes ingresar la cédula correspondiente.";
+            if (tipo === "Escolar") document.getElementById("cedula_escolar").classList.add("error");
+            if (tipo === "Identidad") document.getElementById("cedula_identidad").classList.add("error");
+            return;
+        }
+
+        if (tipo === "Identidad") {
+            if (!/^V-\d{8,}$/.test(cedula)) {
+                respuesta.textContent = "La cédula debe iniciar con 'V-' y contener al menos 8 dígitos numéricos.";
+                document.getElementById("cedula_identidad").classList.add("error");
+                return;
+            }
+        }
+
+        if (tipo === "Escolar") {
+            if (!/^(V|E)-\d{1}\d{2}\d{8}$/.test(cedula)) {
+                respuesta.textContent = "Cédula escolar inválida. Formato esperado: V- Primer paso: Comienza colocando cantidad hijos (si es hijo unico es 1, si son hermanos son 2 y etc), Segundo paso:Colocar dos digitos del año de nacimiento, y tercer paso: colocar la cedula del representante. Ej: V-12535846574";
+                document.getElementById("cedula_escolar").classList.add("error");
+                return;
+            }
+        }
+
+        if (faltan) {
+            respuesta.textContent = "⚠️ Por favor completa todos los campos requeridos.";
+            return;
+        }
+
+        formData.append("cedula_dinamica", cedula);
+
+        fetch("Controlador/registro_estudiantes.php", {
+            method: "POST",
+            body: formData,
+        })
+            .then(res => res.json())
+            .then(data => {
+                respuesta.textContent = data.mensaje;
+                respuesta.style.color = data.estado === "ok" ? "green" : "red";
+                if (data.estado === "ok") {
+                    form.reset();
+                    mostrarCampo("");
+                    mostrarEnfermedad("No");
+                    // Aquí NO se resetean id_representante y relacion_id
+                    // porque se asume que se podría registrar otro estudiante
+                    // bajo el mismo responsable.
+                }
+            })
+            .catch(() => {
+                respuesta.textContent = "No se pudo conectar al servidor.";
+                respuesta.style.color = "red";
+            });
+    });
+</script>
+
+</body>
+</html>

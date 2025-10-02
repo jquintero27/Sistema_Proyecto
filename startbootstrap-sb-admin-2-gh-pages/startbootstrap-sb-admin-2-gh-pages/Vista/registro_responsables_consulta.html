@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro de Responsable</title>
+  <link rel="stylesheet" href="../Public/estilos.css">
+</head>
+<body>
+<?php include('header.php'); ?>
+<div class="form-container">
+  <h2>Datos del Representante</h2>
+
+  <?php if (isset($_GET['mensaje'])): ?>
+    <div class="alert <?= $_GET['tipo'] ?? 'info' ?>">
+      <?= htmlspecialchars($_GET['mensaje']) ?>
+    </div>
+  <?php endif; ?>
+
+  <form action="../Controlador/registro_responsable.php" method="POST">
+    <label>Datos Personales:</label>
+    <input type="text" name="nombre" placeholder="Nombre" required>
+    <input type="text" name="apellido" placeholder="Apellido" required>
+    <input type="number" name="cedula" placeholder="Cédula" required>
+
+    <select name="sexo" required>
+      <option value="">Sexo</option>
+      <option value="Masculino">Masculino</option>
+      <option value="Femenino">Femenino</option>
+    </select>
+
+    <label>Fecha de nacimiento:</label>
+    <input type="date" name="fecha_nacimiento" required>
+
+    <label>Dirección:</label>
+
+    <label>Estado:</label>
+    <select id="estado" name="estado" required>
+      <option value="">Seleccione estado</option>
+    </select>
+
+    <label>Municipio:</label>
+    <select id="municipio" name="municipio" required>
+      <option value="">Seleccione municipio</option>
+    </select>
+
+    <label>Parroquia:</label>
+    <select id="parroquia" name="parroquia" required>
+      <option value="">Seleccione parroquia</option>
+    </select>
+
+    <label>Información de Contacto:</label>
+    <input type="email" name="email" placeholder="Correo Electrónico" required>
+    <input type="text" name="telefono" placeholder="Número de Teléfono" required>
+
+    <label>Relación con el Estudiante:</label>
+    <select name="relacion_id" required>
+        <option value="">Seleccione parentesco</option>
+        <option value="1">Padre</option>
+        <option value="2">Madre</option>
+        <option value="3">Representante Legal</option>
+    </select>
+
+    <input type="submit" value="Registrar Responsable">
+  </form>
+</div>
+
+<script>
+  let ubicaciones; // Variable global para almacenar los datos de ubicación
+
+  fetch('../Controlador/ubicacion_venezuela.json')
+    .then(response => response.json())
+    .then(data => {
+      ubicaciones = data; // Asigna los datos a la variable global
+      const estadoSel = document.getElementById("estado");
+      for (const estado in ubicaciones) {
+        const opt = document.createElement("option");
+        opt.value = estado;
+        opt.textContent = estado;
+        estadoSel.appendChild(opt);
+      }
+    });
+
+  document.getElementById("estado").addEventListener("change", function () {
+    const estado = this.value;
+    const municipioSel = document.getElementById("municipio");
+    const parroquiaSel = document.getElementById("parroquia");
+
+    municipioSel.innerHTML = '<option value="">Seleccione municipio</option>';
+    parroquiaSel.innerHTML = '<option value="">Seleccione parroquia</option>';
+
+    if (estado && ubicaciones[estado]) {
+      for (const municipio in ubicaciones[estado]) {
+        const opt = document.createElement("option");
+        opt.value = municipio;
+        opt.textContent = municipio;
+        municipioSel.appendChild(opt);
+      }
+    }
+  });
+
+  document.getElementById("municipio").addEventListener("change", function () {
+    const estado = document.getElementById("estado").value;
+    const municipio = this.value;
+    const parroquiaSel = document.getElementById("parroquia");
+
+    parroquiaSel.innerHTML = '<option value="">Seleccione parroquia</option>';
+
+    const parroquias = ubicaciones[estado]?.[municipio] || [];
+    parroquias.forEach(parroquia => {
+      const opt = document.createElement("option");
+      opt.value = parroquia;
+      opt.textContent = parroquia;
+      parroquiaSel.appendChild(opt);
+    });
+  });
+</script>
+</body>
+</html>
